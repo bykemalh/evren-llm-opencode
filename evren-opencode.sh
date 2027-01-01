@@ -528,7 +528,8 @@ printf '\n'
 # Yapistirmadan gelebilecek \r / bas-son bosluklari temizle
 EVREN_LLM_API_KEY="$(printf '%s' "$EVREN_LLM_API_KEY" | tr -d '\r' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"
 
-if [[ ! "$EVREN_LLM_API_KEY" =~ ^evren_llm_[A-Za-z0-9_-]+$ ]]; then
+# tr_TR'de I ve i aralik disinda kalabilir. Yalnizca bu kontrol icin C kullan.
+if ! (export LC_ALL=C; [[ "$EVREN_LLM_API_KEY" =~ ^evren_llm_[A-Za-z0-9_-]+$ ]]); then
   fail "API key beklenen evren_llm_... formatinda degil."
 fi
 
